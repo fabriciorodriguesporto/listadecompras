@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Compras Premium</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-container">
+    <header>
+        <h1>Lista de Compras Pro</h1>
+        <p>Gerencie as suas despesas e prioridades de forma inteligente</p>
+    </header>
+
+    <div class="dashboard">
+        <div class="stat-card">
+            <span class="label">Total da Lista</span>
+            <span class="value" id="total-geral">R$ 0,00</span>
+        </div>
+        <div class="stat-card">
+            <span class="label">Itens Marcados</span>
+            <span class="value" id="itens-concluidos">0/0</span>
+        </div>
+        <div class="stat-card highlight">
+            <span class="label">Total a Pagar (OK)</span>
+            <span class="value" id="total-marcado">R$ 0,00</span>
+        </div>
+    </div>
+
+    <div class="input-form">
+        <input type="text" id="item-nome" class="input-field" placeholder="Nome do produto..." autocomplete="off">
+        <input type="number" id="item-valor" class="input-field" placeholder="Valor (R$)" step="0.01" min="0">
+        <select id="item-necessidade" class="input-field">
+            <option value="Alta">Alta</option>
+            <option value="Média" selected>Média</option>
+            <option value="Baixa">Baixa</option>
+        </select>
+        <button class="btn-add" id="btn-adicionar" title="Adicionar Item">+</button>
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>OK</th>
+                    <th>Produto</th>
+                    <th>Valor</th>
+                    <th>Necessidade</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody id="lista-corpo"></tbody>
+        </table>
+        <div id="empty-msg" class="empty-state" style="display: none;">
+            Nenhum item na sua lista. Adicione produtos acima!
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
